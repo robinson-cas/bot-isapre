@@ -39,44 +39,48 @@ async def recibir_mensaje(request: Request):
     telefono, texto = resultado
     log.info(f"Mensaje de {telefono}: {texto[:50]}...")
 
-    # Buscar paciente
-    paciente = buscar_paciente(telefono)
-    if paciente is None:
-        log.warning(f"Paciente no registrado: {telefono}")
-        await enviar_mensaje(
-            telefono,
-            "Hola, no tenemos tu número registrado en nuestro sistema. "
-            "Consulta con tu asesor de isapre para que te registre.",
-        )
-        return {"status": "not_registered"}
-
-    # Obtener plan y captador
-    plan = obtener_plan(str(paciente.get("codigo_plan", "")))
-    captador = obtener_captador(str(paciente.get("captador", "")))
-
-    if plan is None:
-        await enviar_mensaje(
-            telefono,
-            "Disculpa, no encontramos los datos de tu plan en nuestro sistema. "
-            "Estamos verificando. Por favor intenta más tarde.",
-        )
-        return {"status": "plan_not_found"}
-
-    if captador is None:
-        captador = {"nombre": "tu asesor", "telefono": ""}
-
-    # Generar respuesta con Claude
     try:
-        respuesta = generar_respuesta(texto, paciente, plan, captador)
-    except Exception as e:
-        log.error(f"Error generando respuesta: {e}")
-        respuesta = (
-            "Disculpa, tengo un problema técnico en este momento. "
-            "Intenta de nuevo en unos minutos."
-        )
+        # Buscar paciente
+        paciente = buscar_paciente(telefono)
+        if paciente is None:
+            log.warning(f"Paciente no registrado: {telefono}")
+            await enviar_mensaje(
+                telefono,
+                "Hola, no tenemos tu número registrado en nuestro sistema. "
+                "Consulta con tu asesor de isapre para que te registre.",
+            )
+            return {"status": "not_registered"}
 
-    await enviar_mensaje(telefono, respuesta)
-    return {"status": "ok"}
+        # Obtener plan y captador
+        plan = obtener_plan(str(paciente.get("codigo_plan", "")))
+        captador = obtener_captador(str(paciente.get("captador", "")))
+
+        if plan is None:
+            await enviar_mensaje(
+                telefono,
+                "Disculpa, no encontramos los datos de tu plan en nuestro sistema. "
+                "Estamos verificando. Por favor intenta más tarde.",
+            )
+            return {"status": "plan_not_found"}
+
+        if captador is None:
+            captador = {"nombre": "tu asesor", "telefono": ""}
+
+        # Generar respuesta con Claude
+        try:
+            respuesta = generar_respuesta(texto, paciente, plan, captador)
+        except Exception as e:
+            log.error(f"Error generando respuesta: {e}")
+            respuesta = (
+                "Disculpa, tengo un problema técnico en este momento. "
+                "Intenta de nuevo en unos minutos."
+            )
+
+        await enviar_mensaje(telefono, respuesta)
+        return {"status": "ok"}
+    except Exception as e:
+        log.error(f"Error procesando mensaje de {telefono}: {e}", exc_info=True)
+        return {"status": "error", "detail": str(e)}
 
 
 @app.get("/health")
