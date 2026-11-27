@@ -6,174 +6,957 @@
   "tipo": "Individual",
   "arancel_nombre": "AC4",
   "arancel_codigo": "394",
-  "tope_general_anual": {"valor": 9900, "unidad": "UF", "alcance": "anual"},
-  "fuente_pdf": null,
-  "fecha_ficha": "2026-07",
-
+  "tope_general_anual": {
+    "valor": 9900,
+    "unidad": "UF",
+    "alcance": "anual"
+  },
+  "fuente_pdf": "Contrato 13-SF177-26.pdf y Cartilla 13-SF177-26.pdf",
+  "fecha_ficha": "2026-07-01",
   "redes": [
-    {"id": "hosp-100", "tipo": "hospitalaria", "pct": 100,
-     "prestadores": ["redsalud-vitacura", "redsalud-providencia", "redsalud-santiago", "san-carlos-apoquindo", "hospital-clinico-uc", "indisa-maipu", "indisa-providencia", "bupa-santiago"]},
-    {"id": "hosp-90", "tipo": "hospitalaria", "pct": 90,
-     "prestadores": ["las-condes", "u-andes", "meds", "santa-maria"],
-     "condiciones": ["Solo con médicos staff (A.1).", "Habitación individual según disponibilidad."]},
-    {"id": "amb-80", "tipo": "ambulatoria", "pct": 80,
-     "prestadores": ["centros-redsalud", "integramedica", "redsalud-vitacura", "redsalud-providencia", "redsalud-santiago", "las-condes", "u-andes", "san-carlos-apoquindo", "meds", "santa-maria", "hospital-clinico-uc", "indisa-maipu", "indisa-providencia", "bupa-santiago"],
-     "condiciones": ["Solo con médicos staff (A.1)."]},
-    {"id": "hosp-100-anexo", "tipo": "hospitalaria", "pct": 100, "anexo": "Anexo (I)",
-     "prestadores": ["davila-vespucio", "davila", "hospital-clinico-uchile", "cordillera", "parroquial-san-bernardo", "hospital-del-profesor"]},
-    {"id": "amb-80-anexo", "tipo": "ambulatoria", "pct": 80, "anexo": "Anexo (I)",
-     "prestadores": ["davila-vespucio", "davila", "hospital-clinico-uchile", "cordillera", "parroquial-san-bernardo", "hospital-del-profesor"]}
+    {
+      "id": "hosp-100",
+      "tipo": "hospitalaria",
+      "pct": 100,
+      "prestadores": [
+        "redsalud-vitacura",
+        "redsalud-providencia",
+        "redsalud-santiago",
+        "san-carlos-apoquindo",
+        "hospital-clinico-uc",
+        "indisa-maipu",
+        "indisa-providencia",
+        "bupa-santiago"
+      ],
+      "condiciones": [
+        "Solo con médicos staff en convenio (A.1). Si no, la clínica se cubre como preferente y los honorarios por libre elección.",
+        "Habitación individual según disponibilidad; si no hay, doble. La diferencia por suite o departamento la paga el paciente."
+      ]
+    },
+    {
+      "id": "hosp-90",
+      "tipo": "hospitalaria",
+      "pct": 90,
+      "prestadores": [
+        "las-condes",
+        "u-andes",
+        "meds",
+        "santa-maria"
+      ],
+      "condiciones": [
+        "Solo con médicos staff en convenio (A.1). Si no, la clínica se cubre como preferente y los honorarios por libre elección.",
+        "Habitación individual según disponibilidad; si no hay, doble. La diferencia por suite o departamento la paga el paciente."
+      ]
+    },
+    {
+      "id": "amb-80",
+      "tipo": "ambulatoria",
+      "pct": 80,
+      "prestadores": [
+        "centros-redsalud",
+        "integramedica",
+        "redsalud-vitacura",
+        "redsalud-providencia",
+        "redsalud-santiago",
+        "las-condes",
+        "u-andes",
+        "san-carlos-apoquindo",
+        "meds",
+        "santa-maria",
+        "hospital-clinico-uc",
+        "indisa-maipu",
+        "indisa-providencia",
+        "bupa-santiago"
+      ],
+      "condiciones": [
+        "Solo con médicos staff en convenio (A.1). Si no, la clínica se cubre como preferente y los honorarios por libre elección."
+      ]
+    },
+    {
+      "id": "hosp-100-anexo",
+      "tipo": "hospitalaria",
+      "pct": 100,
+      "anexo": "Anexo (I)",
+      "prestadores": [
+        "davila-vespucio",
+        "davila",
+        "hospital-clinico-uchile",
+        "cordillera",
+        "parroquial-san-bernardo",
+        "hospital-del-profesor"
+      ],
+      "condiciones": [
+        "Solo con médicos staff en convenio (A.1). Si no, la clínica se cubre como preferente y los honorarios por libre elección.",
+        "Habitación individual según disponibilidad; si no hay, doble. La diferencia por suite o departamento la paga el paciente."
+      ]
+    },
+    {
+      "id": "amb-80-anexo",
+      "tipo": "ambulatoria",
+      "pct": 80,
+      "anexo": "Anexo (I)",
+      "prestadores": [
+        "davila-vespucio",
+        "davila",
+        "hospital-clinico-uchile",
+        "cordillera",
+        "parroquial-san-bernardo",
+        "hospital-del-profesor"
+      ],
+      "condiciones": [
+        "Solo con médicos staff en convenio (A.1). Si no, la clínica se cubre como preferente y los honorarios por libre elección."
+      ]
+    }
   ],
-
-  "prestadores_derivados": ["redsalud-santiago", "redsalud-providencia"],
-
+  "prestadores_derivados": [
+    "redsalud-santiago",
+    "redsalud-providencia"
+  ],
   "prestaciones": [
-    {"grupo": "hospitalaria", "nombre": "Día cama",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 9, "unidad": "UF", "alcance": "por_dia"}}},
-    {"grupo": "hospitalaria", "nombre": "Derecho a pabellón",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 3, "unidad": "AC4"}}},
-    {"grupo": "hospitalaria", "nombre": "Imagenología y laboratorio",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 2.5, "unidad": "AC4"}}},
-    {"grupo": "hospitalaria", "nombre": "Procedimientos",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 0.69, "unidad": "AC4"}}},
-    {"grupo": "hospitalaria", "nombre": "Kinesiología y fisioterapia",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 4, "unidad": "AC4"}}},
-    {"grupo": "hospitalaria", "nombre": "Medicamentos hospitalarios",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 1000, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 90, "tope": {"valor": 80, "unidad": "UF"}, "tope_anual": {"valor": 150, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "hospitalaria", "nombre": "Materiales e insumos",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 1000, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 90, "tope": {"valor": 50, "unidad": "UF"}, "tope_anual": {"valor": 80, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "hospitalaria", "nombre": "Honorarios médico-quirúrgicos",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 1.58, "unidad": "AC4"}}},
-    {"grupo": "hospitalaria", "nombre": "Visita médico tratante",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 2, "unidad": "UF"}}},
-    {"grupo": "hospitalaria", "nombre": "Prótesis, órtesis y osteosíntesis",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 150, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 90, "tope": {"valor": 30, "unidad": "UF"}, "tope_anual": {"valor": 40, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "hospitalaria", "nombre": "Quimioterapia",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 1000, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 90, "tope": {"valor": 50, "unidad": "UF"}, "tope_anual": {"valor": 300, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "hospitalaria", "nombre": "Traslados médicos",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 10, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 90, "tope": {"valor": 3, "unidad": "UF"}, "tope_anual": {"valor": 6, "unidad": "UF", "alcance": "anual"}}},
-
-    {"grupo": "ambulatoria", "nombre": "Consulta médica y telemedicina",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 0.95, "unidad": "UF"}}},
-    {"grupo": "ambulatoria", "nombre": "Imagenología y laboratorio",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 2.2, "unidad": "AC4"}}},
-    {"grupo": "ambulatoria", "nombre": "Procedimientos",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 0.69, "unidad": "AC4"}}},
-    {"grupo": "ambulatoria", "nombre": "Pabellón ambulatorio",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 3, "unidad": "AC4"}}},
-    {"grupo": "ambulatoria", "nombre": "Consulta y tratamiento de psicología",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 0.95, "unidad": "UF"}, "tope_anual": {"valor": 9.5, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Honorarios médico-quirúrgicos",
-     "preferente": {"tipo": "incluido"},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 2.37, "unidad": "AC4"}, "tope_anual": {"sin_tope": true, "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Kinesiología, fisioterapia y terapia ocupacional",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 10, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 1.95, "unidad": "AC4"}, "tope_anual": {"valor": 5, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Fonoaudiología",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 10, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 6, "unidad": "AC4"}, "tope_anual": {"valor": 5, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Prótesis y órtesis",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 40, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 7.67, "unidad": "AC4"}, "tope_anual": {"valor": 15, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Atención de enfermera y nutricionista",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 10, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 1.84, "unidad": "UF"}, "tope_anual": {"valor": 3, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Radioterapia",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 300, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 1.79, "unidad": "AC4"}, "tope_anual": {"valor": 100, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Quimioterapia ambulatoria",
-     "preferente": {"tipo": "incluido", "tope_anual": {"valor": 1000, "unidad": "UF", "alcance": "anual"}},
-     "libre_eleccion": {"tipo": "porcentaje", "tope": {"valor": 50, "unidad": "UF"}, "tope_anual": {"valor": 300, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Prestaciones dentales (PAD)",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 100, "tope": {"valor": 1.39, "unidad": "UF"}, "tope_anual": {"valor": 3, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "ambulatoria", "nombre": "Clínica de lactancia (0 a 6 meses)",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 100, "tope": {"valor": 0.65, "unidad": "UF"}}},
-    {"grupo": "ambulatoria", "nombre": "Fertilización asistida (PAD)",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 100, "tope": {"valor": 1.14, "unidad": "AC4"}}},
-
-    {"grupo": "otra", "nombre": "Óptica (marcos y cristales)",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 80, "tope": {"valor": 1, "unidad": "UF"}, "tope_anual": {"valor": 3, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "otra", "nombre": "Box ambulatorio",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 80, "tope": {"valor": 1, "unidad": "AC4"}, "tope_anual": {"sin_tope": true, "alcance": "anual"}}},
-    {"grupo": "otra", "nombre": "Traslado médico ambulatorio",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 80, "tope": {"valor": 2, "unidad": "AC4"}, "tope_anual": {"valor": 3, "unidad": "UF", "alcance": "anual"}}},
-    {"grupo": "otra", "nombre": "Instrumental robótico",
-     "preferente": {"tipo": "no_aplica"},
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 50, "tope": {"sin_tope": true}, "tope_anual": {"valor": 23, "unidad": "UF", "alcance": "anual"}}}
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Día cama",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 9,
+          "unidad": "UF",
+          "alcance": "por_dia"
+        },
+        "pct": 90
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Derecho a pabellón",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 3,
+          "unidad": "AC4"
+        },
+        "pct": 90
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Imagenología y laboratorio",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 2.5,
+          "unidad": "AC4"
+        },
+        "pct": 90
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Procedimientos",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 0.69,
+          "unidad": "AC4"
+        },
+        "pct": 90
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Kinesiología y fisioterapia",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 4,
+          "unidad": "AC4"
+        },
+        "pct": 90
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Medicamentos hospitalarios",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 1000,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 90,
+        "tope": {
+          "valor": 80,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 150,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "nota": "Tope por evento y por beneficiario. Solo medicamentos facturados por el prestador y con registro ISP. Los de cáncer van por Quimioterapia; los de infertilidad, por libre elección."
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Materiales e insumos",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 1000,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 90,
+        "tope": {
+          "valor": 50,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 80,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "nota": "Tope por evento y por beneficiario. Los de cáncer van por Quimioterapia."
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Honorarios médico-quirúrgicos",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 1.58,
+          "unidad": "AC4"
+        },
+        "pct": 90,
+        "tope_anual": {
+          "sin_tope": true,
+          "alcance": "anual"
+        }
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Visita médico tratante",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 2,
+          "unidad": "UF"
+        },
+        "pct": 90
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Prótesis, órtesis y osteosíntesis",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 150,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 90,
+        "tope": {
+          "valor": 30,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 40,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      }
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Quimioterapia",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 1000,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 90,
+        "tope": {
+          "valor": 50,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 300,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "nota": "Cubre esquemas del Arancel Fonasa con registro ISP, incluido sillón e insumos de administración."
+    },
+    {
+      "grupo": "hospitalaria",
+      "nombre": "Traslados médicos",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 10,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 90,
+        "tope": {
+          "valor": 3,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 6,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "nota": "Solo si lo pide el médico tratante y con autorización previa de la isapre. No incluye traslado del acompañante."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Consulta médica y telemedicina",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 0.95,
+          "unidad": "UF"
+        },
+        "pct": 80
+      },
+      "nota": "Telemedicina: todas las especialidades aranceladas en Fonasa."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Imagenología y laboratorio",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 2.2,
+          "unidad": "AC4"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Procedimientos",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 0.69,
+          "unidad": "AC4"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Pabellón ambulatorio",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 3,
+          "unidad": "AC4"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Consulta y tratamiento de psicología",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 0.95,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 9.5,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Honorarios médico-quirúrgicos",
+      "preferente": {
+        "tipo": "incluido"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 2.37,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "sin_tope": true,
+          "alcance": "anual"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Kinesiología, fisioterapia y terapia ocupacional",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 10,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 1.95,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "valor": 5,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      },
+      "nota": "Terapia ocupacional: solo con terapeuta inscrito en la Superintendencia e indicada por médico de rehabilitación física, neurológica o psiquiátrica."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Fonoaudiología",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 10,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 6,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "valor": 5,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Prótesis y órtesis",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 40,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 7.67,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "valor": 15,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      },
+      "nota": "Audífonos: solo mayores de 55 años y solo en libre elección."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Atención de enfermera y nutricionista",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 10,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 1.84,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 3,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      },
+      "nota": "Enfermería a domicilio: 55 años o más, o paciente postrado, terminal, post operado, ostomizado, o para instalar o retirar catéter o sonda. Nutricionista: la primera consulta del año requiere indicación del médico tratante."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Radioterapia",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 300,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 1.79,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "valor": 100,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Quimioterapia ambulatoria",
+      "preferente": {
+        "tipo": "incluido",
+        "tope_anual": {
+          "valor": 1000,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "tope": {
+          "valor": 50,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 300,
+          "unidad": "UF",
+          "alcance": "anual"
+        },
+        "pct": 80
+      }
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Prestaciones dentales (PAD)",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 100,
+        "tope": {
+          "valor": 1.39,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 3,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "nota": "Solo adolescentes de 12 a 17 años con caries. Códigos Fonasa 2503001 a 2503006. Se paga vía reembolso."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Clínica de lactancia (0 a 6 meses)",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 100,
+        "tope": {
+          "valor": 0.65,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "sin_tope": true,
+          "alcance": "anual"
+        }
+      },
+      "nota": "Bebés de 0 a 6 meses con dificultades de lactancia. Código Fonasa 2502020. Se paga vía reembolso."
+    },
+    {
+      "grupo": "ambulatoria",
+      "nombre": "Fertilización asistida (PAD)",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 100,
+        "tope": {
+          "valor": 1.14,
+          "unidad": "AC4"
+        }
+      },
+      "nota": "Sujeta a criterios del MINSAL. Baja complejidad: PAD 2502009 y 2502010. Alta complejidad: PAD 2502011 al 2502018. No incluye mantención de embriones vitrificados."
+    },
+    {
+      "grupo": "otra",
+      "nombre": "Óptica (marcos y cristales)",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 80,
+        "tope": {
+          "valor": 1,
+          "unidad": "UF"
+        },
+        "tope_anual": {
+          "valor": 3,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      },
+      "nota": "Presentar receta médica y boleta de compra en la isapre."
+    },
+    {
+      "grupo": "otra",
+      "nombre": "Box ambulatorio",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 80,
+        "tope": {
+          "valor": 1,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "sin_tope": true,
+          "alcance": "anual"
+        }
+      }
+    },
+    {
+      "grupo": "otra",
+      "nombre": "Traslado médico ambulatorio",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 80,
+        "tope": {
+          "valor": 2,
+          "unidad": "AC4"
+        },
+        "tope_anual": {
+          "valor": 3,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      }
+    },
+    {
+      "grupo": "otra",
+      "nombre": "Instrumental robótico",
+      "preferente": {
+        "tipo": "no_aplica"
+      },
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 50,
+        "tope": {
+          "sin_tope": true
+        },
+        "tope_anual": {
+          "valor": 23,
+          "unidad": "UF",
+          "alcance": "anual"
+        }
+      }
+    }
   ],
-
   "urgencias": {
     "integral": [
-      {"prestadores": ["indisa-maipu", "indisa-providencia", "hospital-clinico-uc"],
-       "simple_adulto": {"valor": 0.76, "unidad": "UF"}, "compleja_adulto": {"valor": 2.29, "unidad": "UF"},
-       "simple_pediatrica": {"valor": 0.68, "unidad": "UF"}, "compleja_pediatrica": {"valor": 1.58, "unidad": "UF"}},
-      {"prestadores": ["san-carlos-apoquindo", "santa-maria"],
-       "simple_adulto": {"valor": 0.91, "unidad": "UF"}, "compleja_adulto": {"valor": 2.97, "unidad": "UF"},
-       "simple_pediatrica": {"valor": 0.77, "unidad": "UF"}, "compleja_pediatrica": {"valor": 2.20, "unidad": "UF"}},
-      {"prestadores": ["las-condes", "meds"],
-       "simple_adulto": {"valor": 0.97, "unidad": "UF"}, "compleja_adulto": {"valor": 2.67, "unidad": "UF"},
-       "simple_pediatrica": {"valor": 0.93, "unidad": "UF"}, "compleja_pediatrica": {"valor": 2.05, "unidad": "UF"}},
-      {"prestadores": ["u-andes"],
-       "simple_adulto": {"valor": 1.26, "unidad": "UF"}, "compleja_adulto": {"valor": 3.31, "unidad": "UF"},
-       "simple_pediatrica": {"valor": 1.12, "unidad": "UF"}, "compleja_pediatrica": {"valor": 2.91, "unidad": "UF"}}
+      {
+        "prestadores": [
+          "indisa-maipu",
+          "indisa-providencia",
+          "hospital-clinico-uc"
+        ],
+        "simple_adulto": {
+          "valor": 0.76,
+          "unidad": "UF"
+        },
+        "compleja_adulto": {
+          "valor": 2.29,
+          "unidad": "UF"
+        },
+        "simple_pediatrica": {
+          "valor": 0.68,
+          "unidad": "UF"
+        },
+        "compleja_pediatrica": {
+          "valor": 1.58,
+          "unidad": "UF"
+        }
+      },
+      {
+        "prestadores": [
+          "san-carlos-apoquindo",
+          "santa-maria"
+        ],
+        "simple_adulto": {
+          "valor": 0.91,
+          "unidad": "UF"
+        },
+        "compleja_adulto": {
+          "valor": 2.97,
+          "unidad": "UF"
+        },
+        "simple_pediatrica": {
+          "valor": 0.77,
+          "unidad": "UF"
+        },
+        "compleja_pediatrica": {
+          "valor": 2.2,
+          "unidad": "UF"
+        }
+      },
+      {
+        "prestadores": [
+          "las-condes",
+          "meds"
+        ],
+        "simple_adulto": {
+          "valor": 0.97,
+          "unidad": "UF"
+        },
+        "compleja_adulto": {
+          "valor": 2.67,
+          "unidad": "UF"
+        },
+        "simple_pediatrica": {
+          "valor": 0.93,
+          "unidad": "UF"
+        },
+        "compleja_pediatrica": {
+          "valor": 2.05,
+          "unidad": "UF"
+        },
+        "nota": "Clínica Meds: en urgencia compleja con códigos 1502014 o 1502015 no aplica el copago integral; se cobra como urgencia normal."
+      },
+      {
+        "prestadores": [
+          "u-andes"
+        ],
+        "simple_adulto": {
+          "valor": 1.26,
+          "unidad": "UF"
+        },
+        "compleja_adulto": {
+          "valor": 3.31,
+          "unidad": "UF"
+        },
+        "simple_pediatrica": {
+          "valor": 1.12,
+          "unidad": "UF"
+        },
+        "compleja_pediatrica": {
+          "valor": 2.91,
+          "unidad": "UF"
+        },
+        "nota": "Clínica U. de los Andes: el copago integral no aplica si la urgencia termina en hospitalización, por Ley de Urgencia, en urgencia psiquiátrica ni en traslado en ambulancia por rescate."
+      }
     ],
-    "definicion_compleja": "Cuando incluye TAC, ecografía, resonancia, suturas, endoscopía o paciente en riesgo vital.",
-    "normal": "Misma cobertura ambulatoria: 80% sin tope en prestadores preferentes.",
-    "medicamentos_urgencia": {"tipo": "porcentaje", "pct": 80, "tope": {"valor": 0.5, "unidad": "UF"}, "tope_anual": {"valor": 5, "unidad": "UF", "alcance": "anual"}},
-    "internacional": {"tipo": "porcentaje", "pct": 80, "tope": {"sin_tope": true}, "tope_anual": {"valor": 50, "unidad": "UF", "alcance": "anual"}},
+    "definicion_compleja": "Cuando se hace TAC, ecografía, resonancia, suturas, procedimientos endoscópicos, o el paciente ingresa en riesgo vital.",
+    "normal": "Consulta, exámenes, imágenes, procedimientos, pabellón y honorarios: igual a la cobertura ambulatoria (80% sin tope en prestadores preferentes).",
+    "medicamentos_urgencia": {
+      "tipo": "porcentaje",
+      "pct": 80,
+      "tope": {
+        "valor": 0.5,
+        "unidad": "UF"
+      },
+      "tope_anual": {
+        "valor": 5,
+        "unidad": "UF",
+        "alcance": "anual"
+      }
+    },
+    "internacional": {
+      "tipo": "porcentaje",
+      "pct": 80,
+      "tope": {
+        "sin_tope": true
+      },
+      "tope_anual": {
+        "valor": 50,
+        "unidad": "UF",
+        "alcance": "anual"
+      }
+    },
     "internacional_requisitos": "Presentar documentos traducidos y legalizados dentro de 90 días."
   },
-
   "ges": "90 problemas de salud cubiertos. El paciente paga el 20% del tratamiento, incluidos medicamentos.",
-  "caec_tope": {"valor": 126, "unidad": "UF", "alcance": "por_evento"},
-  "caec_condiciones": "En la red de prestadores definida por Consalud.",
-
+  "caec_tope": {
+    "valor": 126,
+    "unidad": "UF",
+    "alcance": "por_evento"
+  },
+  "caec_condiciones": "Por diagnóstico o evento, en una red cerrada de prestadores definida por Consalud, según las condiciones CAEC de la Sucursal Digital.",
   "restringidas": [
-    {"prestaciones": ["Cirugía bariátrica", "Septoplastía", "Rinoplastía"],
-     "preferente": {"tipo": "porcentaje", "pct": 40, "tope": {"sin_tope": true}},
-     "prestadores": ["redsalud-santiago"],
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 25}},
-    {"prestaciones": ["Cirugía de presbicia", "Cirugía fotorrefractiva", "Cirugía fototerapéutica"],
-     "preferente": {"tipo": "porcentaje", "pct": 65, "tope": {"sin_tope": true}},
-     "prestadores": ["oftalmologico-providencia", "iopa"],
-     "libre_eleccion": {"tipo": "porcentaje", "pct": 25}}
+    {
+      "prestaciones": [
+        "Cirugía bariátrica",
+        "Septoplastía",
+        "Rinoplastía"
+      ],
+      "preferente": {
+        "tipo": "porcentaje",
+        "pct": 40,
+        "tope": {
+          "sin_tope": true
+        }
+      },
+      "prestadores": [
+        "redsalud-santiago"
+      ],
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 25
+      }
+    },
+    {
+      "prestaciones": [
+        "Cirugía de presbicia",
+        "Cirugía fotorrefractiva",
+        "Cirugía fototerapéutica"
+      ],
+      "preferente": {
+        "tipo": "porcentaje",
+        "pct": 65,
+        "tope": {
+          "sin_tope": true
+        }
+      },
+      "prestadores": [
+        "oftalmologico-providencia",
+        "iopa"
+      ],
+      "libre_eleccion": {
+        "tipo": "porcentaje",
+        "pct": 25
+      }
+    }
   ],
-
   "farmacia": {
     "codigo": "BC 791",
     "nombre": "Bonificación en Farmacia 40% Plus",
-    "solo_en": ["salcobrand"],
+    "solo_en": [
+      "salcobrand"
+    ],
     "requiere_receta": true,
     "tope_compartido": true,
     "categorias": [
-      {"categoria": "Bioequivalentes de marca", "pct": 40, "tope": {"valor": 30000, "unidad": "CLP", "alcance": "mensual"}},
-      {"categoria": "Genéricos y bioequivalentes genéricos", "pct": 40, "tope": {"valor": 30000, "unidad": "CLP", "alcance": "mensual"}},
-      {"categoria": "Otros medicamentos de marca", "pct": 15, "tope": {"valor": 30000, "unidad": "CLP", "alcance": "mensual"}}
+      {
+        "categoria": "Bioequivalentes de marca",
+        "pct": 40,
+        "tope": {
+          "valor": 30000,
+          "unidad": "CLP",
+          "alcance": "mensual"
+        }
+      },
+      {
+        "categoria": "Genéricos y bioequivalentes genéricos",
+        "pct": 40,
+        "tope": {
+          "valor": 30000,
+          "unidad": "CLP",
+          "alcance": "mensual"
+        }
+      },
+      {
+        "categoria": "Otros medicamentos de marca",
+        "pct": 15,
+        "tope": {
+          "valor": 30000,
+          "unidad": "CLP",
+          "alcance": "mensual"
+        }
+      }
     ],
-    "precio": {"valor": 0.044, "unidad": "UF"},
+    "precio": {
+      "valor": 0.044,
+      "unidad": "UF"
+    },
     "precio_alcance": "mensual por beneficiario",
     "exclusiones": [
       "Medicamentos para preexistencias declaradas",
@@ -183,13 +966,378 @@
       "Compras fuera de Salcobrand"
     ]
   },
-
   "tiempos_espera": [
-    {"prestacion": "Consultas médicas", "dias_corridos": 14},
-    {"prestacion": "Consultas de gastroenterología, reumatología, dermatología, urología, oncología y hematología", "dias_corridos": 28},
-    {"prestacion": "Exámenes", "dias_corridos": 9},
-    {"prestacion": "Procedimientos diagnósticos y terapéuticos", "dias_corridos": 21},
-    {"prestacion": "Intervenciones quirúrgicas", "dias_corridos": 21},
-    {"prestacion": "Hospitalizaciones en otorrino, oftalmología y neurocirugía", "dias_corridos": 42}
+    {
+      "prestacion": "Consultas médicas",
+      "dias_corridos": 14
+    },
+    {
+      "prestacion": "Consultas de gastroenterología, reumatología, dermatología, urología, oncología y hematología",
+      "dias_corridos": 28
+    },
+    {
+      "prestacion": "Exámenes",
+      "dias_corridos": 9
+    },
+    {
+      "prestacion": "Procedimientos diagnósticos y terapéuticos",
+      "dias_corridos": 21
+    },
+    {
+      "prestacion": "Intervenciones quirúrgicas",
+      "dias_corridos": 21
+    },
+    {
+      "prestacion": "Hospitalizaciones en otorrino, oftalmología y neurocirugía",
+      "dias_corridos": 42
+    }
+  ],
+  "tiempos_espera_inicio": "Se cuentan desde que el beneficiario firma el formulario de la isapre en una sucursal.",
+  "condiciones": [
+    "La cobertura preferente solo aplica si se presenta bono en el prestador en convenio (A.4).",
+    "Si el prestador preferente no tiene capacidad técnica para la prestación y se hace en otro, no hay cobertura preferente (A.4). La isapre puede derivar a otro prestador similar manteniendo la cobertura (6.2).",
+    "Si se atiende en un prestador no nominado sin autorización previa de Consalud, se cubre por libre elección (6.3).",
+    "Urgencia en un prestador no nominado: se cubre por libre elección; el paciente puede pedir traslado a uno del plan (5.2, 5.3).",
+    "Si la urgencia integral termina en hospitalización, se paga el copago de la urgencia más el copago de la hospitalización (5.1).",
+    "Medicamentos e insumos ambulatorios: solo por libre elección (2.9).",
+    "Los topes en UF se calculan con la UF del último día del mes anterior a la bonificación. Toda prestación fuera del arancel AC4 no se bonifica (6.7).",
+    "Ninguna prestación se bonifica bajo el 25% de la cobertura del plan ni bajo lo que cubre Fonasa en libre elección (6.7).",
+    "Derivación por insuficiencia del prestador: en oficinas Consalud, puntos de atención en prestadores, o al 600 500 9000 fuera de horario (6.3).",
+    "Segunda opinión médica: derecho a pedir derivación a otro profesional de la red (6.6)."
+  ],
+  "valorizadas_fecha": "2026-07-01",
+  "valorizadas": [
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Consulta médica electiva",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 38779,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Consulta psiquiátrica",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 38779,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Hemograma",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 9937,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Estudio de lípidos sanguíneos",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 20629,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Perfil bioquímico",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 28017,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Urocultivo",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 12041,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Orina completa",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 6169,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Densitometría ósea",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 39199,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Citodiagnóstico corriente (PAP)",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 20988,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Estudio histopatológico corriente (biopsia)",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 42847,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Exploración vitreorretinal",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 5809,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Electrocardiograma de reposo",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 6081,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Ecocardiograma Doppler",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 55177,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Gastroduodenoscopía (endoscopía)",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 87326,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Hemodiálisis con insumos",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 57656,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Rodillera, bota larga o corta",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 18914,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Radiografía de tórax",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 64508,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Mamografía bilateral",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 63309,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Radiografía de brazo, codo o muñeca",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 26627,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Tomografía axial computarizada (scanner)",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 204699,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Ecotomografía abdominal",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 74554,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Ecotomografía ginecológica",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 39457,
+      "preferente_pct": 80
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Reeducación motriz",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 9173,
+      "preferente_pct": 80,
+      "tope_anual": {
+        "valor": 5,
+        "unidad": "UF",
+        "alcance": "anual"
+      }
+    },
+    {
+      "grupo": "Ambulatoria",
+      "prestacion": "Ejercicios respiratorios",
+      "libre_eleccion_pct": 80,
+      "libre_eleccion_tope_clp": 24515,
+      "preferente_pct": 80,
+      "tope_anual": {
+        "valor": 5,
+        "unidad": "UF",
+        "alcance": "anual"
+      }
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Día cama (medicina, sala cuna, UTI adulto, pediátrica o neonatal)",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 367383,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Medicamentos (hospitalización por neumonía o apendicectomía)",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 3265625,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Materiales clínicos (hospitalización por neumonía o apendicectomía)",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 2041016,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Parto normal: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 959084,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Parto normal: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 347604,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Parto normal y cesárea: honorarios matrona",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 621044,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Parto normal y cesárea: atención inmediata recién nacido",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 213409,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Parto normal y cesárea: visita neonatólogo",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 81641,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Cesárea: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 579797,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Cesárea: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 471729,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Apendicectomía: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 564469,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Apendicectomía: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 471729,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Colecistectomía por videolaparoscopía: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 520798,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Colecistectomía por videolaparoscopía: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 1100361,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Histerectomía total: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 814084,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Histerectomía total: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 668193,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Amigdalectomía: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 490713,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Amigdalectomía: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 272697,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Cirugía cardíaca de complejidad mayor: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 1454764,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Cirugía cardíaca de complejidad mayor: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 2161854,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Extirpación de tumor o quiste encefálico: honorarios médicos",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 1500256,
+      "preferente_pct": 100
+    },
+    {
+      "grupo": "Hospitalaria",
+      "prestacion": "Extirpación de tumor o quiste encefálico: derecho de pabellón",
+      "libre_eleccion_pct": 90,
+      "libre_eleccion_tope_clp": 1654464,
+      "preferente_pct": 100
+    }
   ]
 }

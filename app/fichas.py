@@ -79,12 +79,40 @@ def _nombre(pid: str) -> str:
     p = _prestadores().get(pid)
     if p is None:
         return pid
-    extra = []
-    if p.incluye:
-        extra.append(f"incluye {p.incluye}")
-    if p.direccion:
-        extra.append(f"{p.direccion}{', ' + p.comuna if p.comuna else ''}")
-    return p.nombre + (f" ({'; '.join(extra)})" if extra else "")
+    return p.nombre + (f" (incluye {p.incluye})" if p.incluye else "")
+
+
+def _ids_del_plan(plan: Plan) -> list[str]:
+    """Prestadores nombrados en el plan, en orden de aparición y sin repetir."""
+    ids: list[str] = []
+    grupos = [r.prestadores for r in plan.redes] + [plan.prestadores_derivados]
+    if plan.urgencias:
+        grupos += [g.prestadores for g in plan.urgencias.integral]
+    grupos += [r.prestadores for r in plan.restringidas]
+    for grupo in grupos:
+        for pid in grupo:
+            if pid not in ids:
+                ids.append(pid)
+    return ids
+
+
+def _seccion_sedes(plan: Plan) -> list[str]:
+    L = ["\n## 13. Direcciones de los prestadores (Región Metropolitana)",
+         "Úsalas para recomendar el lugar más cercano a la dirección del paciente. "
+         "Si una dirección dice \"por confirmar\", sugiere llamar antes de ir."]
+    for pid in _ids_del_plan(plan):
+        p = _prestadores().get(pid)
+        if p is None or not p.sedes:
+            continue
+        L.append(f"\n### {p.nombre}")
+        for s in p.sedes:
+            linea = f"- {s.nombre}: {s.direccion}, {s.comuna}"
+            if s.telefono:
+                linea += f" — tel. {s.telefono}"
+            if not s.verificada:
+                linea += " (por confirmar)"
+            L.append(linea)
+    return L
 
 
 def generar_ficha(plan: Plan) -> str:
@@ -143,6 +171,8 @@ def generar_ficha(plan: Plan) -> str:
                 nombres = ", ".join(_nombre(p) for p in g.prestadores)
                 add(f"- {nombres}: simple adulto {_copago(g.simple_adulto)}; compleja adulto {_copago(g.compleja_adulto)}; "
                     f"simple pediátrica {_copago(g.simple_pediatrica)}; compleja pediátrica {_copago(g.compleja_pediatrica)}")
+                if g.nota:
+                    add(f"  - Ojo: {g.nota}")
         if u.definicion_compleja:
             add(f"- Urgencia compleja: {u.definicion_compleja}")
         if u.normal:
@@ -186,12 +216,32 @@ def generar_ficha(plan: Plan) -> str:
         add("\n## 9. Tiempos máximos de espera")
         for t in plan.tiempos_espera:
             add(f"- {t.prestacion}: {t.dias_corridos} días corridos")
+        if plan.tiempos_espera_inicio:
+            add(f"- {plan.tiempos_espera_inicio}")
+
+    if plan.valorizadas:
+        fecha = f" al {plan.valorizadas_fecha}" if plan.valorizadas_fecha else ""
+        add(f"\n## 10. Montos exactos de prestaciones comunes (cartilla valorizada{fecha})")
+        add("Úsalos tal cual cuando pregunten por estas prestaciones. El tope de libre elección es el máximo que paga la isapre por esa prestación.")
+        for v in plan.valorizadas:
+            linea = (f"- {v.prestacion} ({v.grupo.lower()}): libre elección {_num(v.libre_eleccion_pct)}% con tope "
+                     f"${_num(v.libre_eleccion_tope_clp)}; red preferente {_num(v.preferente_pct)}% {v.preferente_tope}")
+            if v.tope_anual:
+                linea += f"; {_tope(v.tope_anual)}"
+            add(linea)
+
+    if plan.condiciones:
+        add("\n## 11. Reglas del contrato que cambian la cobertura")
+        for c in plan.condiciones:
+            add(f"- {c}")
 
     isapre = _isapres().get(plan.isapre)
     if isapre and isapre.canales:
-        add(f"\n## 10. Canales de atención {isapre.nombre}")
+        add(f"\n## 12. Canales de atención {isapre.nombre}")
         for c in isapre.canales:
             add(f"- {c}")
+
+    L.extend(_seccion_sedes(plan))
 
     return "\n".join(L)
 

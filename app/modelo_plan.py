@@ -68,6 +68,7 @@ class UrgenciaIntegral(BaseModel):
     compleja_adulto: Copago
     simple_pediatrica: Copago
     compleja_pediatrica: Copago
+    nota: str | None = None
 
 
 class Urgencias(BaseModel):
@@ -104,6 +105,17 @@ class Farmacia(BaseModel):
     exclusiones: list[str] = []
 
 
+class PrestacionValorizada(BaseModel):
+    """Una fila de la cartilla de prestaciones valorizadas: montos exactos en pesos."""
+    grupo: str
+    prestacion: str
+    libre_eleccion_pct: float
+    libre_eleccion_tope_clp: float
+    preferente_pct: float
+    preferente_tope: str = "sin tope"
+    tope_anual: Tope | None = None
+
+
 class TiempoEspera(BaseModel):
     prestacion: str
     dias_corridos: int
@@ -135,6 +147,14 @@ class Plan(BaseModel):
     restringidas: list[Restringida] = []
     farmacia: Farmacia | None = None
     tiempos_espera: list[TiempoEspera] = []
+    tiempos_espera_inicio: str | None = None
+
+    # Cartilla valorizada (montos exactos en pesos a una fecha)
+    valorizadas_fecha: str | None = None
+    valorizadas: list[PrestacionValorizada] = []
+
+    # Reglas del contrato que cambian la cobertura (ej: médicos staff, bono, traslados)
+    condiciones: list[str] = []
 
 
 class Isapre(BaseModel):
@@ -144,13 +164,24 @@ class Isapre(BaseModel):
     canales: list[str] = []
 
 
+class Sede(BaseModel):
+    """Un lugar físico donde atiende el prestador."""
+    nombre: str
+    direccion: str
+    comuna: str
+    tipo: Literal["clinica", "hospital", "centro_medico", "toma_muestras", "urgencia", "farmacia"] = "centro_medico"
+    telefono: str | None = None
+    fuente: str | None = None
+    verificada: bool = True  # False si las fuentes no coinciden: el bot sugiere confirmar
+
+
 class Prestador(BaseModel):
     """Una fila de prestadores.json, compartida por todos los planes."""
     id: str
     nombre: str
     alias: list[str] = []
     incluye: str | None = None
-    direccion: str | None = None
-    comuna: str | None = None
     region: str | None = "RM"
     telefono: str | None = None
+    sedes: list[Sede] = []
+    sedes_url: str | None = None

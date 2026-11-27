@@ -1,4 +1,5 @@
 import logging
+from datetime import date, datetime
 
 import anthropic
 from app.config import ANTHROPIC_API_KEY
@@ -11,12 +12,29 @@ _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
 
 
+def edad_desde(fecha_nacimiento, hoy: date | None = None) -> int | None:
+    """Edad en años desde una fecha como 15-03-1985, 15/03/1985 o 1985-03-15."""
+    texto = str(fecha_nacimiento or "").strip()
+    for formato in ("%d-%m-%Y", "%d/%m/%Y", "%Y-%m-%d"):
+        try:
+            nac = datetime.strptime(texto, formato).date()
+            break
+        except ValueError:
+            continue
+    else:
+        return None
+    hoy = hoy or date.today()
+    return hoy.year - nac.year - ((hoy.month, hoy.day) < (nac.month, nac.day))
+
+
 def _armar_contexto(paciente: dict, plan: dict, captador: dict) -> str:
+    edad = edad_desde(paciente.get("fecha_nacimiento"))
     contexto = f"""## Datos del paciente
 - Nombre: {paciente.get('nombre', 'Paciente')}
+- Edad: {f'{edad} años' if edad is not None else 'No registrada'}
 - Isapre: {paciente.get('isapre', '')}
 - Plan: {paciente.get('codigo_plan', '')}
-- Dirección: {paciente.get('direccion', 'No registrada')}
+- Dirección: {paciente.get('direccion') or 'No registrada'}
 - Captador: {captador.get('nombre', '')}
 - Teléfono captador: {captador.get('telefono', '')}
 - Beneficio farmacia: {paciente.get('beneficio_farmacia', 'No informado')}

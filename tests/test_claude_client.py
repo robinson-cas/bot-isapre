@@ -67,3 +67,21 @@ def test_respuesta_vacia_no_ensucia_el_historial(fake):
     assert r == cc.MENSAJES["respuesta_vacia"]
     roles = [m["role"] for m in cc._historiales["569111"]]
     assert "assistant" not in roles
+
+
+def test_edad_desde_fecha_de_nacimiento():
+    from datetime import date
+    hoy = date(2026, 11, 27)
+    assert cc.edad_desde("15-03-1985", hoy) == 41
+    assert cc.edad_desde("28/11/1990", hoy) == 35
+    assert cc.edad_desde("1990-11-27", hoy) == 36
+    assert cc.edad_desde("", hoy) is None
+    assert cc.edad_desde("no sé", hoy) is None
+
+
+def test_contexto_muestra_edad_y_direccion(monkeypatch):
+    monkeypatch.setattr(cc, "texto_uf", lambda: "- Valor UF: prueba")
+    p = {**PACIENTE, "fecha_nacimiento": "01-01-1980", "direccion": "Calle 1, Ñuñoa"}
+    ctx = cc._armar_contexto(p, PLAN, CAPTADOR)
+    assert "Edad: " in ctx and "años" in ctx
+    assert "Dirección: Calle 1, Ñuñoa" in ctx
