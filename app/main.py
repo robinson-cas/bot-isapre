@@ -4,6 +4,7 @@ from app.config import WHATSAPP_VERIFY_TOKEN
 from app.whatsapp import extraer_mensaje, enviar_mensaje
 from app.sheets import buscar_paciente, obtener_plan, obtener_captador
 from app.claude_client import generar_respuesta
+from app.instrucciones import MENSAJES
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
@@ -46,8 +47,7 @@ async def recibir_mensaje(request: Request):
             log.warning(f"Paciente no registrado: {telefono}")
             await enviar_mensaje(
                 telefono,
-                "Hola, no tenemos tu número registrado en nuestro sistema. "
-                "Consulta con tu asesor de isapre para que te registre.",
+                MENSAJES["no_registrado"],
             )
             return {"status": "not_registered"}
 
@@ -58,8 +58,7 @@ async def recibir_mensaje(request: Request):
         if plan is None:
             await enviar_mensaje(
                 telefono,
-                "Disculpa, no encontramos los datos de tu plan en nuestro sistema. "
-                "Estamos verificando. Por favor intenta más tarde.",
+                MENSAJES["plan_no_encontrado"],
             )
             return {"status": "plan_not_found"}
 
@@ -71,10 +70,7 @@ async def recibir_mensaje(request: Request):
             respuesta = generar_respuesta(texto, paciente, plan, captador)
         except Exception as e:
             log.error(f"Error generando respuesta: {e}", exc_info=True)
-            respuesta = (
-                "Disculpa, tengo un problema técnico en este momento. "
-                "Intenta de nuevo en unos minutos."
-            )
+            respuesta = MENSAJES["error_tecnico"]
 
         await enviar_mensaje(telefono, respuesta)
         return {"status": "ok"}
