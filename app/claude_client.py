@@ -1,6 +1,7 @@
 import anthropic
 from app.config import ANTHROPIC_API_KEY
 from app.instrucciones import SYSTEM_PROMPT, MENSAJES
+from app.uf import texto_uf
 
 _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
@@ -15,6 +16,7 @@ def _armar_contexto(paciente: dict, plan: dict, captador: dict) -> str:
 - Captador: {captador.get('nombre', '')}
 - Teléfono captador: {captador.get('telefono', '')}
 - Beneficio farmacia: {paciente.get('beneficio_farmacia', 'No informado')}
+{texto_uf()}
 
 ## Datos del plan
 
