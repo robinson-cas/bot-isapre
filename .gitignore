@@ -5,3 +5,6 @@ __pycache__/
 venv/
 setup_sheet.py
 *.json
+
+# Los datos de planes sí se versionan (no contienen claves)
+!datos/**/*.json

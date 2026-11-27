@@ -1,0 +1,14 @@
+{
+  "Consalud": {
+    "nombre": "Consalud",
+    "codigo": 107,
+    "canales": [
+      "Sucursal Digital: clientes.consalud.cl",
+      "Contact Center: 600 500 9000",
+      "App: Consalud Mobile",
+      "Exámenes preventivos y de laboratorio a costo $0",
+      "Prepaga tu Cirugía: copagos conocidos en más de 60 cirugías",
+      "Programas de acompañamiento: oncológicos, personas mayores, futura mamá"
+    ]
+  }
+}
