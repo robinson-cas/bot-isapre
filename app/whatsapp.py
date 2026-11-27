@@ -22,9 +22,10 @@ async def enviar_mensaje(telefono: str, texto: str):
         return resp.json()
 
 
-def extraer_mensaje(body: dict) -> tuple[str, str] | None:
-    """Extrae teléfono y texto del webhook de WhatsApp.
-    Retorna (telefono, texto) o None si no es un mensaje de texto."""
+def extraer_mensaje(body: dict) -> tuple[str, str, str] | None:
+    """Extrae id, teléfono y texto del webhook de WhatsApp.
+    Retorna (id_mensaje, telefono, texto) o None si no es un mensaje de texto.
+    El id permite reconocer cuando Meta reenvía el mismo mensaje."""
     try:
         entry = body["entry"][0]
         changes = entry["changes"][0]
@@ -36,6 +37,6 @@ def extraer_mensaje(body: dict) -> tuple[str, str] | None:
             return None
         telefono = msg["from"]
         texto = msg["text"]["body"]
-        return (telefono, texto)
+        return (msg.get("id", ""), telefono, texto)
     except (KeyError, IndexError):
         return None
