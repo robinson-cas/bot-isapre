@@ -1,7 +1,11 @@
+import logging
+
 import anthropic
 from app.config import ANTHROPIC_API_KEY
 from app.instrucciones import SYSTEM_PROMPT, MENSAJES
 from app.uf import texto_uf
+
+log = logging.getLogger(__name__)
 
 _client = anthropic.Anthropic(api_key=ANTHROPIC_API_KEY)
 
@@ -50,24 +54,33 @@ def generar_respuesta(
     historial = _historiales[telefono]
     historial.append({"role": "user", "content": mensaje_paciente})
 
-    # Limitar historial para no exceder contexto
+    # Limitar historial para no exceder contexto. Debe empezar siempre con un
+    # mensaje del paciente: la API rechaza un historial que empieza con el bot.
     if len(historial) > MAX_HISTORIAL:
         historial = historial[-MAX_HISTORIAL:]
-        _historiales[telefono] = historial
+    while historial and historial[0]["role"] != "user":
+        historial = historial[1:]
+    _historiales[telefono] = historial
 
+    # Claude Haiku 5.5 razona antes de responder y ese razonamiento usa el mismo
+    # límite de tokens que la respuesta. Con 1.024 tokens las respuestas salían
+    # cortadas o vacías; 16.000 deja espacio de sobra (solo se cobra lo que se usa).
     response = _client.messages.create(
         model="claude-haiku-5-5",
-        max_tokens=1024,
+        max_tokens=16000,
         system=system_full,
         messages=historial,
     )
+    if response.stop_reason != "end_turn":
+        log.warning("Claude terminó con stop_reason=%s", response.stop_reason)
 
-    text_blocks = [block.text for block in response.content if block.type == "text"]
+    # La respuesta puede venir en varios bloques de texto: se juntan todos.
+    text_blocks = [b.text.strip() for b in response.content if b.type == "text" and b.text.strip()]
     if not text_blocks:
-        respuesta = MENSAJES["respuesta_vacia"]
-    else:
-        respuesta = text_blocks[0]
+        # No se guarda en el historial, para que el bot no "recuerde" un error.
+        historial.pop()
+        return MENSAJES["respuesta_vacia"]
 
+    respuesta = "\n\n".join(text_blocks)
     historial.append({"role": "assistant", "content": respuesta})
-
     return respuesta
