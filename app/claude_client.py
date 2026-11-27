@@ -89,7 +89,9 @@ def generar_respuesta(
         messages=historial,
     )
 
-    respuesta = response.content[0].text
+    respuesta = next(
+        block.text for block in response.content if block.type == "text"
+    )
 
     historial.append({"role": "assistant", "content": respuesta})
 
