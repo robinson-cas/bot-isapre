@@ -84,14 +84,16 @@ def generar_respuesta(
 
     response = _client.messages.create(
         model="claude-haiku-5-5",
-        max_tokens=500,
+        max_tokens=1024,
         system=system_full,
         messages=historial,
     )
 
-    respuesta = next(
-        block.text for block in response.content if block.type == "text"
-    )
+    text_blocks = [block.text for block in response.content if block.type == "text"]
+    if not text_blocks:
+        respuesta = "Disculpa, no pude procesar tu consulta. ¿Podrías reformularla?"
+    else:
+        respuesta = text_blocks[0]
 
     historial.append({"role": "assistant", "content": respuesta})
 

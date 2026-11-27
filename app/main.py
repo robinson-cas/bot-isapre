@@ -70,7 +70,7 @@ async def recibir_mensaje(request: Request):
         try:
             respuesta = generar_respuesta(texto, paciente, plan, captador)
         except Exception as e:
-            log.error(f"Error generando respuesta: {e}")
+            log.error(f"Error generando respuesta: {e}", exc_info=True)
             respuesta = (
                 "Disculpa, tengo un problema técnico en este momento. "
                 "Intenta de nuevo en unos minutos."
