@@ -5,6 +5,7 @@ from app.whatsapp import extraer_mensaje, enviar_mensaje
 from app.sheets import buscar_paciente, obtener_plan, obtener_captador
 from app.claude_client import generar_respuesta
 from app.instrucciones import MENSAJES
+from app.fichas import ficha_desde_json
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
@@ -52,7 +53,13 @@ async def recibir_mensaje(request: Request):
             return {"status": "not_registered"}
 
         # Obtener plan y captador
-        plan = obtener_plan(str(paciente.get("codigo_plan", "")))
+        codigo_plan = str(paciente.get("codigo_plan", ""))
+        plan = obtener_plan(codigo_plan)
+        # Si el plan está en datos/planes/, se usa la ficha ordenada generada desde el JSON.
+        # Si no, se mantiene la ficha de texto de la planilla.
+        ficha_nueva = ficha_desde_json(codigo_plan)
+        if ficha_nueva:
+            plan = {**(plan or {}), "codigo": codigo_plan, "ficha": ficha_nueva}
         captador = obtener_captador(str(paciente.get("captador", "")))
 
         if plan is None:
