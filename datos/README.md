@@ -10,6 +10,8 @@ Cómo se guarda la información de los planes de salud para que el bot responda 
 | `prestadores.json` | Cada clínica una sola vez: nombre, otros nombres, dirección, comuna | Se escribe una vez, sirve para todos los planes |
 | `../app/modelo_plan.py` | Las reglas del formato: qué campos existen y qué valores aceptan | Código; se cambia solo si cambia la estructura |
 
+| `precios/integramedica.csv` | Precios particulares 2026 de Integramédica (26 sedes RM): un precio general por prestación y las sedes con precio distinto | Aranceles en PDF de integramedica.cl/aranceles-medicos, leídos con `pdftotext -raw` |
+
 ## Reglas
 
 1. **Todo monto lleva unidad y alcance.** `{"valor": 0.95, "unidad": "UF", "alcance": "por_prestacion"}`. Nunca un número suelto.

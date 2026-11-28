@@ -5,6 +5,7 @@ import anthropic
 from app.config import ANTHROPIC_API_KEY
 from app.instrucciones import SYSTEM_PROMPT, MENSAJES
 from app.uf import texto_uf
+from app.precios import texto_precios
 
 log = logging.getLogger(__name__)
 
@@ -65,6 +66,13 @@ def generar_respuesta(
     ).replace("{telefono_captador}", captador.get("telefono", ""))
 
     system_full = system + "\n\n" + contexto
+
+    # Precios particulares que calzan con lo que el paciente pregunta ahora
+    # (se miran también sus 2 mensajes anteriores, por si dijo antes la especialidad).
+    previos = [m["content"] for m in _historiales.get(telefono, []) if m["role"] == "user"][-2:]
+    precios = texto_precios(" ".join(previos + [mensaje_paciente]))
+    if precios:
+        system_full += "\n\n" + precios
 
     if telefono not in _historiales:
         _historiales[telefono] = []
